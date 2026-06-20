@@ -1,4 +1,3 @@
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -36,30 +35,55 @@ select.fi option{background:var(--bg3)}
 .av{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
 .pn{font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc{font-size:11px;color:var(--text2);background:var(--bg4);padding:1px 6px;border-radius:10px;flex-shrink:0}
-/* calendar */
-.cnav{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.cnav h2{font-size:15px;font-weight:600;flex:1}
+
+/* 日時指定用のコンボボックスレイアウト */
+.t-combo{display:flex;gap:4px;align-items:center}
+.t-combo select{flex:1;min-width:0;padding:6px 4px}
+
+/* ===== カレンダー表示の最適化 ===== */
+#vc.content { font-size: 21px !important; padding: 12px; }
+.cnav{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cnav h2{font-size:22px;font-weight:600;flex:1}
+.cnav .btn.s{padding:4px 10px;font-size:14px}
 .cgrid{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
-.ch{background:var(--bg3);padding:6px 4px;text-align:center;font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;border-bottom:1px solid var(--border)}
+.ch{background:var(--bg3);padding:6px 4px;text-align:center;font-size:16px;font-weight:600;color:var(--text2);text-transform:uppercase;border-bottom:1px solid var(--border)}
 .ch.s{color:var(--hol)}.ch.sa{color:var(--sat)}
-.cd{background:var(--bg2);min-height:100px;padding:5px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);cursor:pointer;transition:.1s}
+
+.cd{background:var(--bg2);min-height:90px;padding:6px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);cursor:pointer;transition:.1s;overflow:hidden}
 .cd:nth-child(7n){border-right:none}
 .cd:hover{background:var(--bg3)}
 .cd.om .dn{color:var(--text3)}
 .cd.today .dn{background:var(--accent);color:#fff;border-radius:50%}
 .cd.hday{background:#1d1420}
-.dn{font-size:11px;font-weight:600;color:var(--text2);width:22px;height:22px;display:flex;align-items:center;justify-content:center;margin-bottom:2px}
+.dn{font-size:16px;font-weight:600;color:var(--text2);width:26px;height:26px;display:flex;align-items:center;justify-content:center;margin-bottom:2px}
 .dn.s{color:var(--hol)}.dn.sa{color:var(--sat)}
-.hn{font-size:9px;color:var(--hol);margin-bottom:2px;font-weight:500;line-height:1.2}
-.chip{border-radius:3px;padding:2px 5px;font-size:10px;font-weight:500;margin-bottom:2px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:2px solid transparent}
+.hn{font-size:12px;color:var(--hol);margin-bottom:2px;font-weight:500;line-height:1.2}
+
+/* カレンダー内タスクチップ */
+.chip{
+  border-radius:4px;
+  padding:4px 6px;
+  font-size:13px;
+  font-weight:500;
+  margin-bottom:4px;
+  cursor:pointer;
+  white-space:normal;
+  word-break:break-all;
+  line-height:1.3;
+  border-left:3px solid transparent;
+}
 .chip:hover{filter:brightness(1.3)}
 .chip.done{opacity:.45;text-decoration:line-through}
-.mc{font-size:10px;color:var(--text3);padding:1px 3px;cursor:pointer}
-.mc:hover{color:var(--text2)}
-/* kanban */
-.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.chip-name{font-weight:700;font-size:11px;opacity:0.85;display:inline-block;margin-bottom:1px}
+
+.mc{font-size:12px;color:var(--accent2);padding:2px 4px;cursor:pointer;font-weight:600;display:inline-block;margin-top:2px}
+.mc:hover{text-decoration:underline;color:#fff}
+.pop-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:260px;overflow-y:auto;padding-right:4px}
+
+/* ===== Kanbanビュー ===== */
+.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;font-size:14px}
 .kol{background:var(--bg2);border-radius:var(--r);padding:12px;min-height:400px;border:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
-.kh{display:flex;align-items:center;gap:7px}
+.kh{display:flex;align-items:center;gap:7px;margin-bottom:4px}
 .sb{border-radius:4px;padding:2px 8px;font-size:11px;font-weight:600}
 .st{background:rgba(147,158,255,.15);color:#939eff}
 .sd{background:rgba(252,196,25,.12);color:#fcc419}
@@ -67,14 +91,18 @@ select.fi option{background:var(--bg3)}
 .kc2{background:var(--bg4);color:var(--text2);border-radius:10px;padding:1px 7px;font-size:11px}
 .dz{flex:1;border-radius:var(--rs);border:2px dashed transparent;transition:.15s;min-height:60px;display:flex;flex-direction:column;gap:6px}
 .dz.ov{border-color:var(--accent);background:rgba(108,99,255,.06)}
-.kcard{background:var(--bg3);border-radius:var(--rs);padding:9px;border:1px solid var(--border);cursor:grab;transition:.15s;user-select:none}
+
+.kcard{background:var(--bg3);border-radius:var(--rs);padding:12px;border:1px solid var(--border);cursor:grab;transition:.15s;user-select:none;font-size:14px !important}
 .kcard:hover{border-color:var(--border2);transform:translateY(-1px)}
 .kcard.dragging{opacity:.4}
 .kcard.dk{opacity:.55}
-.kcp{display:flex;align-items:center;gap:5px;margin-bottom:5px}
-.kct{font-size:12px;font-weight:500;margin-bottom:5px;color:var(--text)}
-.kcm{font-size:10px;color:var(--text2);display:flex;flex-direction:column;gap:1px}
-.kca{display:flex;gap:4px;margin-top:7px}
+.kcp{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.kcp-name{font-size:12px;font-weight:600}
+.kct{font-size:14px;font-weight:600;margin-bottom:8px;color:var(--text)}
+.kcm{font-size:11px;color:var(--text2);display:flex;flex-direction:column;gap:1px}
+.kca{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.kcard .btn.s{padding:3px 8px;font-size:11px;border-radius:4px}
+
 /* modal */
 .mo{position:absolute;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-start;justify-content:center;padding-top:60px;z-index:50}
 .mo.open{display:flex}
@@ -111,9 +139,20 @@ select.fi option{background:var(--bg3)}
       <div style="display:flex;flex-direction:column;gap:6px">
         <input class="fi" id="qp" placeholder="担当者">
         <input class="fi" id="qt" placeholder="タスク内容">
-        <input class="fi" id="qs" type="datetime-local">
-        <input class="fi" id="qe" type="datetime-local">
-        <button class="btn p" onclick="quickAdd()">追加</button>
+        
+        <div class="lbl" style="margin-top:4px;margin-bottom:0">開始日時</div>
+        <input class="fi" id="qs_d" type="date">
+        <div class="t-combo">
+          <select class="fi" id="qs_h"></select><span>:</span><select class="fi" id="qs_m"></select>
+        </div>
+        
+        <div class="lbl" style="margin-top:4px;margin-bottom:0">終了日時</div>
+        <input class="fi" id="qe_d" type="date">
+        <div class="t-combo">
+          <select class="fi" id="qe_h"></select><span>:</span><select class="fi" id="qe_m"></select>
+        </div>
+        
+        <button class="btn p" onclick="quickAdd()" style="margin-top:6px">追加</button>
       </div>
     </div>
   </div>
@@ -150,11 +189,25 @@ select.fi option{background:var(--bg3)}
     <h3 id="mt2">タスク追加</h3>
     <div class="mr"><div class="lbl">担当者</div><input class="fi" id="mp" placeholder="名前"></div>
     <div class="mr"><div class="lbl">タスク内容</div><input class="fi" id="mt" placeholder="内容"></div>
+    
     <div class="mr2">
-      <div class="mr"><div class="lbl">開始</div><input class="fi" id="ms" type="datetime-local"></div>
-      <div class="mr"><div class="lbl">終了</div><input class="fi" id="me" type="datetime-local"></div>
+      <div class="mr">
+        <div class="lbl">開始日</div>
+        <input class="fi" id="ms_d" type="date">
+        <div class="t-combo" style="margin-top:4px">
+          <select class="fi" id="ms_h"></select><span>:</span><select class="fi" id="ms_m"></select>
+        </div>
+      </div>
+      <div class="mr">
+        <div class="lbl">終了日</div>
+        <input class="fi" id="me_d" type="date">
+        <div class="t-combo" style="margin-top:4px">
+          <select class="fi" id="me_h"></select><span>:</span><select class="fi" id="me_m"></select>
+        </div>
+      </div>
     </div>
-    <div class="mr"><div class="lbl">ステータス</div>
+    
+    <div class="mr" style="margin-top:6px"><div class="lbl">ステータス</div>
       <select class="fi" id="mst"><option value="todo">未着手</option><option value="doing">作業中</option><option value="done">完了</option></select>
     </div>
     <div class="mf">
@@ -164,6 +217,17 @@ select.fi option{background:var(--bg3)}
     </div>
   </div>
 </div>
+
+<div class="mo" id="dayTasksModal">
+  <div class="modal">
+    <h3 id="dtmTitle">タスク一覧</h3>
+    <div class="pop-list" id="dtmList"></div>
+    <div class="mf">
+      <button class="btn" onclick="closeDayTasksM()">閉じる</button>
+    </div>
+  </div>
+</div>
+
 </div>
 
 <script>
@@ -179,7 +243,6 @@ const HOLIDAY_RAW = {
   "2027-01-01":"元日","2027-01-11":"成人の日","2027-02-11":"建国記念の日","2027-02-23":"天皇誕生日","2027-03-21":"春分の日","2027-03-22":"休日","2027-04-29":"昭和の日","2027-05-03":"憲法記念日","2027-05-04":"みどりの日","2027-05-05":"こどもの日","2027-07-19":"海の日","2027-08-11":"山の日","2027-09-20":"敬老の日","2027-09-23":"秋分の日","2027-10-11":"スポーツの日","2027-11-03":"文化の日","2027-11-23":"勤労感謝の日"
 };
 
-/* 元日は毎年1/1で固定 (内閣府データに漏れがある年があるため補完) */
 function getHoliday(isoStr){
   if(HOLIDAY_RAW[isoStr]) return HOLIDAY_RAW[isoStr];
   if(isoStr.endsWith('-01-01')) return '元日';
@@ -191,8 +254,65 @@ let tasks=JSON.parse(localStorage.getItem('kpro4')||'[]');
 let curV='cal',fP='',eId=null,dId=null;
 let cy=new Date().getFullYear(),cm=new Date().getMonth();
 
+/* ✅ 初期化：時間と分の選択肢を動的に生成（ループなし） */
+function initTimeSelects(){
+  const targetIds = ['qs_h', 'qe_h', 'ms_h', 'me_h', 'qs_m', 'qe_m', 'ms_m', 'me_m'];
+  targetIds.forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.innerHTML = '';
+    if(id.endsWith('_h')){
+      // 00〜23時
+      for(let h=0; h<24; h++){
+        const val = String(h).padStart(2, '0');
+        el.appendChild(new Option(val, val));
+      }
+    } else {
+      // 00〜45分（15分刻み）
+      ['00', '15', '30', '45'].forEach(m => {
+        el.appendChild(new Option(m, m));
+      });
+    }
+  });
+}
+
+/* ✅ 既存文字列（YYYY-MM-DD HH:mm）を「日付」「時」「分」に分解してUIに突っ込むヘルパー */
+function setSplitDateTime(prefix, fullStr){
+  const dEl = document.getElementById(prefix + '_d');
+  const hEl = document.getElementById(prefix + '_h');
+  const mEl = document.getElementById(prefix + '_m');
+  if(!dEl || !hEl || !mEl) return;
+
+  if(!fullStr){
+    dEl.value = ''; hEl.value = '09'; mEl.value = '00';
+    return;
+  }
+  const parts = fullStr.split(' '); // ["2026-06-21", "09:00"]
+  if(parts.length === 2){
+    dEl.value = parts[0];
+    const tm = parts[1].split(':');
+    if(tm.length === 2){
+      hEl.value = tm[0];
+      // 15分刻みに丸める（念のため）
+      const baseM = ['00','15','30','45'];
+      hEl.value = baseM.includes(tm[0]) ? tm[0] : tm[0];
+      mEl.value = baseM.includes(tm[1]) ? tm[1] : '00';
+    }
+  } else {
+    dEl.value = fullStr; hEl.value = '09'; mEl.value = '00';
+  }
+}
+
+/* ✅ UIから入力値（日付・時・分）を回収して YYYY-MM-DD HH:mm 形式にするヘルパー */
+function getSplitDateTime(prefix){
+  const d = document.getElementById(prefix + '_d').value;
+  const h = document.getElementById(prefix + '_h').value;
+  const m = document.getElementById(prefix + '_m').value;
+  if(!d) return '';
+  return `${d} ${h}:${m}`;
+}
+
 function pcol(n){const pp=[...new Set(tasks.map(t=>t.person))];return COLORS[pp.indexOf(n)%COLORS.length]||COLORS[0];}
-function ini(n){return(n||'?').slice(0,1).toUpperCase();}
 function fdt(s){
   if(!s)return'';
   const d=new Date(s.replace(' ','T'));
@@ -234,7 +354,7 @@ function renderSB(){
     const row=document.createElement('div');
     row.className='pr'+(fP===p?' on':'');
     row.onclick=()=>setFP(p,row);
-    row.innerHTML=`<div class="av" style="background:${c}">${ini(p)}</div><span class="pn">${p}</span><span class="pc">${cnt}</span>`;
+    row.innerHTML=`<div class="av" style="background:${c}">${p.slice(0,1).toUpperCase()}</div><span class="pn">${p}</span><span class="pc">${cnt}</span>`;
     pf.appendChild(row);
   });
 }
@@ -294,14 +414,24 @@ function renderCal(){
       const ch=document.createElement('div');
       ch.className='chip'+(t.status==='done'?' done':'');
       ch.style.cssText=`background:${col}1e;color:${col};border-left-color:${col}`;
-      ch.textContent=`${ini(t.person)} ${t.task}`;
+      ch.innerHTML=`<span class="chip-name">👤 ${t.person}</span><br><span>${t.task}</span>`;
       ch.title=`${t.person}: ${t.task}`;
       ch.onclick=e2=>{e2.stopPropagation();openEdit(t.id);};
       ch.draggable=true;
       ch.addEventListener('dragstart',ev=>{ev.stopPropagation();dId=t.id;});
       cell.appendChild(ch);
     });
-    if(more>0){const m=document.createElement('div');m.className='mc';m.textContent=`+${more}件`;cell.appendChild(m);}
+
+    if(more>0){
+      const m=document.createElement('div');
+      m.className='mc';
+      m.textContent=`+${more}件`;
+      m.onclick=e2=>{
+        e2.stopPropagation(); 
+        openDayTasksM(`${d.getFullYear()}年 ${d.getMonth()+1}月 ${d.getDate()}日のタスク`, dayTasks);
+      };
+      cell.appendChild(m);
+    }
 
     cell.addEventListener('dragover',ev=>{ev.preventDefault();cell.style.outline='2px solid var(--accent)';});
     cell.addEventListener('dragleave',()=>{cell.style.outline='';});
@@ -315,21 +445,60 @@ function renderCal(){
       const dur=os&&oe?oe-os:3600000;
       const ns=new Date(`${nd}T${os?String(os.getHours()).padStart(2,'0')+':'+String(os.getMinutes()).padStart(2,'0'):'09:00'}`);
       const ne=new Date(ns.getTime()+dur);
-      const fmt=dt=>`${dt.getFullYear()}-${p2(dt.getMonth()+1)}-${p2(dt.getDate())} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
-      t.start=fmt(ns);t.end=fmt(ne);
+      
+      // ドロップ時も15分刻み丸めロジックを適用
+      let rMin = Math.round(ne.getMinutes() / 15) * 15;
+      if(rMin === 60){ ne.setHours(ne.getHours()+1); rMin = 0; }
+
+      const fmt=(dt, rm)=>`${dt.getFullYear()}-${p2(dt.getMonth()+1)}-${p2(dt.getDate())} ${String(dt.getHours()).padStart(2,'0')}:${String(rm).padStart(2,'0')}`;
+      
+      let osMin = os?os.getMinutes():0;
+      osMin = Math.round(osMin/15)*15; if(osMin===60) osMin=45;
+
+      t.start=fmt(ns, osMin);t.end=fmt(ne, rMin);
       save();renderCal();
     });
     cell.onclick=()=>{
       const p2=n=>String(n).padStart(2,'0');
-      const ds2=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T09:00`;
-      document.getElementById('ms').value=ds2;
-      document.getElementById('me').value=ds2.replace('09:00','10:00');
-      openAdd();
+      const ds2=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+      
+      // ✅ 修正：カレンダー空枠クリック時も分割セレクトにセット
+      document.getElementById('ms_d').value = ds2;
+      document.getElementById('ms_h').value = '09';
+      document.getElementById('ms_m').value = '00';
+      
+      document.getElementById('me_d').value = ds2;
+      document.getElementById('me_h').value = '10';
+      document.getElementById('me_m').value = '00';
+      
+      openAdd(true); // フラグを渡して内部クリアをスキップ
     };
     grid.appendChild(cell);
     if(i>=34&&d.getMonth()!==cm&&i%7===6)break;
   }
 }
+
+function openDayTasksM(title, dayTasks){
+  document.getElementById('dtmTitle').textContent = title;
+  const listCont = document.getElementById('dtmList');
+  listCont.innerHTML = '';
+  
+  dayTasks.forEach(t => {
+    const col=pcol(t.person);
+    const ch=document.createElement('div');
+    ch.className='chip'+(t.status==='done'?' done':'');
+    ch.style.cssText=`background:${col}1e;color:${col};border-left-color:${col}`;
+    ch.innerHTML=`<span class="chip-name">👤 ${t.person}</span><br><span>${t.task}</span>`;
+    ch.onclick=()=>{
+      closeDayTasksM();
+      openEdit(t.id);
+    };
+    listCont.appendChild(ch);
+  });
+  document.getElementById('dayTasksModal').classList.add('open');
+}
+function closeDayTasksM(){document.getElementById('dayTasksModal').classList.remove('open');}
+document.getElementById('dayTasksModal').addEventListener('click',function(e){if(e.target===this)closeDayTasksM();});
 
 /* ===== KANBAN ===== */
 function renderKan(){
@@ -343,14 +512,22 @@ function renderKan(){
       const card=document.createElement('div');
       card.className='kcard'+(s==='done'?' dk':'');
       card.draggable=true;
+      
       card.innerHTML=`
-        <div class="kcp"><div class="av" style="background:${col}">${ini(t.person)}</div><span style="font-size:11px;color:${col};font-weight:600">${t.person}</span></div>
+        <div class="kcp"><span class="kcp-name" style="color:${col}">👤 ${t.person}</span></div>
         <div class="kct">${t.task}</div>
         <div class="kcm"><span>${t.start?fdt(t.start):''}</span><span>${t.end?'→ '+fdt(t.end):''}</span></div>
         <div class="kca">
           <button class="btn s" onclick="openEdit(${t.id})">編集</button>
+          <button class="btn s btn-copy" style="color:var(--accent2);border-color:rgba(108,99,255,.3)">コピー</button>
           <button class="btn s" onclick="nxt(${t.id})" style="color:#51cf66">→次へ</button>
         </div>`;
+        
+      card.querySelector('.btn-copy').onclick=(e)=>{
+        e.stopPropagation();
+        copyTask(t.id);
+      };
+      
       card.addEventListener('dragstart',()=>{dId=t.id;card.classList.add('dragging');});
       card.addEventListener('dragend',()=>card.classList.remove('dragging'));
       dz.appendChild(card);
@@ -372,42 +549,71 @@ function nxt(id){
   save();render();
 }
 
+function copyTask(id){
+  const orig=tasks.find(x=>x.id===id);
+  if(!orig) return;
+  const cloned={
+    id: Date.now() + Math.floor(Math.random() * 1000),
+    person: orig.person,
+    task: orig.task + ' (コピー)',
+    start: orig.start,
+    end: orig.end,
+    status: orig.status
+  };
+  tasks.push(cloned);
+  save();
+  render();
+}
+
 /* ===== MODAL ===== */
-function openAdd(pre){
+function openAdd(skipClear){
   eId=null;
   document.getElementById('mt2').textContent='タスク追加';
-  document.getElementById('mp').value=pre?.person||'';
-  document.getElementById('mt').value='';
-  document.getElementById('ms').value=pre?.start||'';
-  document.getElementById('me').value=pre?.end||'';
-  document.getElementById('mst').value='todo';
   document.getElementById('mbd').style.display='none';
+  
+  if(!skipClear){
+    document.getElementById('mp').value='';
+    document.getElementById('mt').value='';
+    setSplitDateTime('ms', '');
+    setSplitDateTime('me', '');
+    document.getElementById('mst').value='todo';
+  }
   document.getElementById('modal').classList.add('open');
 }
+
 function openEdit(id){
   const t=tasks.find(x=>x.id===id);if(!t)return;
   eId=id;
   document.getElementById('mt2').textContent='タスク編集';
   document.getElementById('mp').value=t.person;
   document.getElementById('mt').value=t.task;
-  document.getElementById('ms').value=(t.start||'').replace(' ','T');
-  document.getElementById('me').value=(t.end||'').replace(' ','T');
+  
+  // ✅ 分解してセレクトボックスに格納
+  setSplitDateTime('ms', t.start);
+  setSplitDateTime('me', t.end);
+  
   document.getElementById('mst').value=t.status;
   document.getElementById('mbd').style.display='';
   document.getElementById('modal').classList.add('open');
 }
+
 function closeM(){document.getElementById('modal').classList.remove('open');}
+
 function saveM(){
   const p=document.getElementById('mp').value.trim();
   const t2=document.getElementById('mt').value.trim();
-  const s=document.getElementById('ms').value.replace('T',' ');
-  const e=document.getElementById('me').value.replace('T',' ');
+  
+  // ✅ セレクトボックスから結合して取得
+  const s = getSplitDateTime('ms');
+  const e = getSplitDateTime('me');
+  
   const st=document.getElementById('mst').value;
   if(!p||!t2){alert('担当者とタスクは必須やで');return;}
   if(eId){const t=tasks.find(x=>x.id===eId);if(t)Object.assign(t,{person:p,task:t2,start:s,end:e,status:st});}
   else tasks.push({id:Date.now(),person:p,task:t2,start:s,end:e,status:st});
   save();closeM();render();
 }
+
 function delTask(){
   if(!eId||!confirm('このタスクを削除するんか？'))return;
   tasks=tasks.filter(x=>x.id!==eId);
@@ -419,8 +625,11 @@ document.getElementById('modal').addEventListener('click',function(e){if(e.targe
 function quickAdd(){
   const p=document.getElementById('qp').value.trim();
   const t=document.getElementById('qt').value.trim();
-  const s=document.getElementById('qs').value.replace('T',' ');
-  const e=document.getElementById('qe').value.replace('T',' ');
+  
+  // ✅ クイック追加側もセレクトボックスから合成
+  const s = getSplitDateTime('qs');
+  const e = getSplitDateTime('qe');
+  
   if(!p||!t){alert('担当者とタスクは必須やで');return;}
   tasks.push({id:Date.now(),person:p,task:t,start:s,end:e,status:'todo'});
   save();document.getElementById('qt').value='';render();
@@ -436,6 +645,7 @@ function exportCSV(){
   a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
   a.download='tasks.csv';a.click();
 }
+
 function importCSV(ev){
   const file=ev.target.files[0];if(!file)return;
   const r=new FileReader();
@@ -467,18 +677,28 @@ function render(){
   else renderKan();
 }
 
-if(!tasks.length){
+// 画面起動時のセットアップ
+initTimeSelects();
+
+/* モックデータの初期ロード設定（15分刻み準拠） */
+if(!tasks.length || tasks[0].person === '田中'){
   const now=new Date();
   const p=n=>String(n).padStart(2,'0');
   const ds=`${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}`;
   tasks=[
-    {id:1,person:'田中',task:'仕様書レビュー',start:`${ds} 09:00`,end:`${ds} 11:00`,status:'doing'},
-    {id:2,person:'佐藤',task:'デザインモック作成',start:`${ds} 10:00`,end:`${ds} 15:00`,status:'todo'},
-    {id:3,person:'田中',task:'APIの実装',start:`${ds} 13:00`,end:`${ds} 18:00`,status:'todo'},
-    {id:4,person:'鈴木',task:'テストケース作成',start:`${ds} 09:30`,end:`${ds} 12:00`,status:'done'},
-    {id:5,person:'佐藤',task:'ユーザーヒアリング',start:`${ds} 14:00`,end:`${ds} 16:00`,status:'doing'},
+    {id:1,person:'田中 太郎',task:'仕様書レビュー',start:`${ds} 09:00`,end:`${ds} 11:00`,status:'doing'},
+    {id:2,person:'佐藤 次郎',task:'デザインモック作成',start:`${ds} 10:15`,end:`${ds} 15:30`,status:'todo'},
+    {id:3,person:'田中 太郎',task:'APIの実装',start:`${ds} 13:00`,end:`${ds} 18:00`,status:'todo'},
+    {id:4,person:'鈴木 花子',task:'テストケース作成',start:`${ds} 09:30`,end:`${ds} 12:45`,status:'done'},
+    {id:5,person:'佐藤 次郎',task:'ユーザーヒアリング',start:`${ds} 14:00`,end:`${ds} 16:15`,status:'doing'},
   ];
   save();
 }
+
+// クイック追加の初期日付を設定
+const defaultD = `${cy}-${String(cm+1).padStart(2,'0')}-${String(new Date().getDate()).padStart(2,'0')}`;
+if(document.getElementById('qs_d')) document.getElementById('qs_d').value = defaultD;
+if(document.getElementById('qe_d')) document.getElementById('qe_d').value = defaultD;
+
 render();
 </script>
